@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<!-- saved from url=(0071)file:///C:/Users/Bohdan/Downloads/Telegram%20Desktop/typescript-dz.html -->
+<html lang="uk"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TypeScript — Домашня робота</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #22263a;
+      --border: #2e3350;
+      --accent: #667eea;
+      --green: #43e97b;
+      --yellow: #f9ca24;
+      --red: #fc5c7d;
+      --cyan: #56ccf2;
+      --text: #e2e8f0;
+      --muted: #8892b0;
+      --code-bg: #0d1117;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.7;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1a1d27, #22263a);
+      border-bottom: 1px solid var(--border);
+      padding: 52px 24px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(102, 126, 234, 0.15);
+      border: 1px solid rgba(102, 126, 234, 0.3);
+      color: var(--accent);
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin: 3px;
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Intro block */
+    .intro {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin: 36px auto;
+      max-width: 860px;
+    }
+
+    .intro h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .rules {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .rule {
+      background: var(--surface2);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-left: 3px solid var(--accent);
+    }
+
+    .rule strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Block headers */
+    .block-title {
+      max-width: 860px;
+      margin: 48px auto 20px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .block-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .icon-obj {
+      background: rgba(102, 126, 234, 0.2);
+      color: var(--accent);
+    }
+
+    .icon-arr {
+      background: rgba(86, 204, 242, 0.18);
+      color: var(--cyan);
+    }
+
+    .icon-fn {
+      background: rgba(67, 233, 123, 0.18);
+      color: var(--green);
+    }
+
+    .icon-mix {
+      background: rgba(249, 202, 36, 0.18);
+      color: var(--yellow);
+    }
+
+    .block-title h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    /* Task cards */
+    .tasks {
+      max-width: 860px;
+      margin: 0 auto 8px;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .task {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 22px 26px;
+      position: relative;
+      transition: border-color 0.2s;
+    }
+
+    .task:hover {
+      border-color: rgba(102, 126, 234, 0.35);
+    }
+
+    .task-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .task-num {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .diff {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+
+    .d1 {
+      background: rgba(67, 233, 123, 0.15);
+      color: var(--green);
+    }
+
+    .d2 {
+      background: rgba(249, 202, 36, 0.15);
+      color: var(--yellow);
+    }
+
+    .d3 {
+      background: rgba(252, 92, 125, 0.15);
+      color: var(--red);
+    }
+
+    .task h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .task p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .task p:last-child {
+      margin-bottom: 0;
+    }
+
+    .task ul {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .task li {
+      margin-bottom: 4px;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      margin: 12px 0 0;
+      line-height: 1.6;
+    }
+
+    code {
+      font-family: 'Fira Code', Consolas, monospace;
+    }
+
+    p code,
+    li code {
+      background: rgba(102, 126, 234, 0.12);
+      color: var(--cyan);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.86em;
+    }
+
+    .kw {
+      color: #c792ea;
+    }
+
+    .ty {
+      color: #82aaff;
+    }
+
+    .st {
+      color: #c3e88d;
+    }
+
+    .cm {
+      color: #546e7a;
+      font-style: italic;
+    }
+
+    .nm {
+      color: #f78c6c;
+    }
+
+    .tip {
+      border-left: 3px solid var(--green);
+      background: rgba(67, 233, 123, 0.07);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .tip strong {
+      color: var(--green);
+    }
+
+    .divider {
+      max-width: 860px;
+      margin: 40px auto 0;
+      padding: 0 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero">
+    <h1>TypeScript — Домашня робота</h1>
+    <p>Перевірка знань · Об'єкти, масиви, функції</p>
+    <div style="margin-top:14px">
+      <span class="badge">Об'єкти</span>
+      <span class="badge">Масиви</span>
+      <span class="badge">Функції</span>
+      <span class="badge">Без дженериків</span>
+    </div>
+  </div>
+
+  <div class="intro wrap">
+    <h2>Правила виконання</h2>
+    <p style="color:var(--muted); font-size:0.92rem">Всі завдання виконуються в <strong style="color:var(--text)">TypeScript</strong>. Жодного <code>any</code>. Типи мають бути явними або виведеними.
+    </p>
+    <div class="rules">
+      <div class="rule"><strong>Без any</strong>Кожна змінна, параметр і результат — з типом</div>
+      <div class="rule"><strong>Без дженериків</strong>Тільки базові типи, interface, type</div>
+      <div class="rule"><strong>strict: true</strong>Увімкнений суворий режим в tsconfig</div>
+      <div class="rule"><strong>Коментарі</strong>Пояснюй що і чому саме так типізував</div>
+    </div>
+  </div>
+
+  <!-- ==================== БЛОК 1 — ОБ'ЄКТИ ==================== -->
+  <div class="block-title wrap">
+    <div class="block-icon icon-obj">{ }</div>
+    <h2>Блок 1 — Об'єкти та інтерфейси</h2>
+  </div>
+
+  <div class="tasks">
+
+    <div class="task">
+      <div class="task-meta">
+        <span class="task-num">ЗАВДАННЯ 01</span>
+      </div>
+      <h3>Профіль користувача</h3>
+      <p>Опишіть інтерфейс <code>UserProfile</code> та створіть об'єкт.</p>
+      <ul>
+        <li>Поля: <code>id</code> (number), <code>firstName</code>, <code>lastName</code>, <code>email</code> (string)
+        </li>
+        <li><code>age</code> (number), <code>isActive</code> (boolean)</li>
+        <li><code>bio</code> — необов'язкове поле (string або undefined)</li>
+      </ul>
+      <pre><code><span class="cm">// Ваш код тут:</span>
+<span class="kw">interface</span> <span class="ty">UserProfile</span> {
+  <span class="cm">// ...</span>
+}
+
+<span class="kw">const</span> user: <span class="ty">UserProfile</span> = {
+  <span class="cm">// ...</span>
+};</code></pre>
+    </div>
+
+    <div class="task">
+      <div class="task-meta">
+        <span class="task-num">ЗАВДАННЯ 02</span>
+      </div>
+      <h3>Адреса всередині об'єкта</h3>
+      <p>Опишіть два інтерфейси: <code>Address</code> і <code>Company</code>. Компанія містить адресу як вкладений
+        об'єкт.</p>
+      <ul>
+        <li><code>Address</code>: <code>street</code>, <code>city</code>, <code>country</code>, <code>zipCode</code>
+        </li>
+        <li><code>Company</code>: <code>id</code>, <code>name</code>, <code>website</code> (необов'язкове),
+          <code>address: Address</code></li>
+      </ul>
+      <pre><code><span class="cm">// Ваш код тут:</span>
+<span class="kw">interface</span> <span class="ty">Address</span> { <span class="cm">/* ... */</span> }
+<span class="kw">interface</span> <span class="ty">Company</span> { <span class="cm">/* ... */</span> }
+
+<span class="kw">const</span> company: <span class="ty">Company</span> = {
+  id: <span class="nm">1</span>,
+  name: <span class="st">"Monobank"</span>,
+  address: {
+    street: <span class="st">"вул. Хрещатик, 1"</span>,
+    city: <span class="st">"Київ"</span>,
+    country: <span class="st">"Україна"</span>,
+    zipCode: <span class="st">"01001"</span>
+  }
+};</code></pre>
+    </div>
+
+    <div class="task">
+      <div class="task-meta">
+        <span class="task-num">ЗАВДАННЯ 03</span>
+      </div>
+      <h3>Картка товару з вкладеними об'єктами</h3>
+      <p>Інтернет-магазин. Опишіть всі інтерфейси та типи самостійно.</p>
+      <ul>
+        <li><code>Category</code>: <code>id</code>, <code>name</code>, <code>slug</code></li>
+        <li><code>Dimensions</code>: <code>width</code>, <code>height</code>, <code>depth</code> (всі number, в
+          сантиметрах)</li>
+        <li><code>Product</code>: <code>id</code>, <code>title</code>, <code>price</code>, <code>inStock</code>
+          (boolean), <code>category: Category</code>, <code>dimensions: Dimensions</code>, <code>description</code>
+          (необов'язкове)</li>
+      </ul>
+      <pre><code><span class="cm">// Опишіть інтерфейси і створіть об'єкт ноутбука</span>
+<span class="kw">const</span> laptop: <span class="ty">Product</span> = {
+  id: <span class="nm">42</span>,
+  title: <span class="st">"MacBook Air M2"</span>,
+  price: <span class="nm">45000</span>,
+  inStock: <span class="kw">true</span>,
+  category: { <span class="cm">/* ... */</span> },
+  dimensions: { <span class="cm">/* ... */</span> }
+};</code></pre>
+    </div>
+
+    <div class="task">
+      <div class="task-meta">
+        <span class="task-num">ЗАВДАННЯ 04</span>
+      </div>
+      <h3>readonly та необов'язкові поля</h3>
+      <p>Опишіть інтерфейс <code>BankCard</code>. Деякі поля не можна змінити після створення.</p>
+      <ul>
+        <li><code>readonly cardNumber</code> (string) — не можна змінити</li>
+        <li><code>readonly iban</code> (string) — не можна змінити</li>
+        <li><code>ownerName</code> (string), <code>balance</code> (number)</li>
+        <li><code>cvv</code>? — необов'язкове (number)</li>
+        <li><code>expiryDate</code> (string, формат "MM/YY")</li>
+      </ul>
+      <pre><code><span class="kw">interface</span> <span class="ty">BankCard</span> { <span class="cm">/* ... */</span> }
+
+<span class="kw">const</span> card: <span class="ty">BankCard</span> = { <span class="cm">/* ... */</span> };
+
+<span class="cm">// Після цього рядка TypeScript має видати помилку:</span>
+<span class="cm">// card.cardNumber = "9999 9999 9999 9999"; // ❌ readonly</span></code></pre>
+    </div>
+
+  </div>
+
+  <!-- ==================== БЛОК 2 — МАСИВИ ==================== -->
+  <div class="block-title wrap" style="margin-top:40px">
+    <div class="block-icon icon-arr">[ ]</div>
+    <h2>Блок 2 — Масиви</h2>
+  </div>
+
+  <div class="tasks">
+
+    <div class="task">
+      <div class="task-meta">
+        <span class="task-num">ЗАВДАННЯ 05</span>
+      </div>
+      <h3>Масиви примітивів</h3>
+      <p>Оголосіть змінні з правильними типами. Жодного <code>any</code>.</p>
+      <pre><code><span class="cm">// Масив назв міст</span>
+<span class="kw">const</span> cities: <span class="cm">/* ваш тип */</span> = [<span class="st">"Київ"</span>, <span class="st">"Львів"</span>, <span class="st">"Одеса"</span>];
+
+<span class="cm">// Масив цін</span>
+<span class="kw">const</span> prices: <span class="cm">/* ваш тип */</span> = [<span class="nm">100</span>, <span class="nm">250.5</span>, <span class="nm">89</span>, <span class="nm">1500</span>];
+
+<span class="cm">// Масив прапорців</span>
+<span class="kw">const</span> flags: <span class="cm">/* ваш тип */</span> = [<span class="kw">true</span>, <span class="kw">false</span>, <span class="kw">true</span>, <span class="kw">true</span>];
+
+<span class="cm">// Масив ID (можуть бути і числами, і рядками)</span>
+<span class="kw">const</span> ids: <span class="cm">/* ваш тип */</span> = [<span class="nm">1</span>, <span class="st">"abc"</span>, <span class="nm">3</span>, <span class="st">"xyz"</span>];</code></pre>
+    </div>
+
+    <div class="task">
+      <div class="task-meta">
+        <span class="task-num">ЗАВДАННЯ 06</span>
+      </div>
+      <h3>Масив об'єктів</h3>
+      <p>Опишіть інтерфейс <code>Student</code> та типізуйте масив студентів.</p>
+      <ul>
+        <li><code>Student</code>: <code>id</code>, <code>name</code>, <code>grade</code> (number, оцінка 1–12),
+          <code>passed</code> (boolean)</li>
+      </ul>
+      <pre><code><span class="kw">interface</span> <span class="ty">Student</span> { <span class="cm">/* ... */</span> }
+
+<span class="kw">const</span> students: <span class="cm">/* ваш тип */</span> = [
+  { id: <span class="nm">1</span>, name: <span class="st">"Олег"</span>,  grade: <span class="nm">10</span>, passed: <span class="kw">true</span>  },
+  { id: <span class="nm">2</span>, name: <span class="st">"Аня"</span>,   grade: <span class="nm">12</span>, passed: <span class="kw">true</span>  },
+  { id: <span class="nm">3</span>, name: <span class="st">"Максим"</span>, grade: <span class="nm">4</span>,  passed: <span class="kw">false</span> },
+];
+
+<span class="cm">// Додайте типи до методів масиву:</span>
+<span class="kw">const</span> passed: <span class="cm">/* ваш тип */</span> = students.filter(s =&gt; s.passed);
+<span class="kw">const</span> names: <span class="cm">/* ваш тип */</span>  = students.map(s =&gt; s.name);</code></pre>
+    </div>
+
+    <div class="task">
+      <div class="task-meta">
+        <span class="task-num">ЗАВДАННЯ 07</span>
+      </div>
+      <h3>Масив з вкладеними масивами</h3>
+      <p>Опишіть інтерфейс <code>Post</code> де є масив тегів і масив коментарів (теж об'єкти).</p>
+      <ul>
+        <li><code>Comment</code>: <code>id</code>, <code>author</code>, <code>text</code>, <code>likes</code> (number)
+        </li>
+        <li><code>Post</code>: <code>id</code>, <code>title</code>, <code>content</code>, <code>tags: string[]</code>,
+          <code>comments: Comment[]</code></li>
+      </ul>
+      <pre><code><span class="kw">interface</span> <span class="ty">Comment</span> { <span class="cm">/* ... */</span> }
+<span class="kw">interface</span> <span class="ty">Post</span>    { <span class="cm">/* ... */</span> }
+
+<span class="kw">const</span> post: <span class="ty">Post</span> = {
+  id: <span class="nm">1</span>,
+  title: <span class="st">"TypeScript — це не боляче"</span>,
+  content: <span class="st">"Довгий текст статті..."</span>,
+  tags: [<span class="st">"typescript"</span>, <span class="st">"angular"</span>, <span class="st">"tutorial"</span>],
+  comments: [
+    { id: <span class="nm">1</span>, author: <span class="st">"Дмитро"</span>, text: <span class="st">"Круто!"</span>, likes: <span class="nm">5</span> },
+    { id: <span class="nm">2</span>, author: <span class="st">"Оля"</span>,    text: <span class="st">"Дякую!"</span>, likes: <span class="nm">3</span> }
+  ]
+};</code></pre>
+    </div>
+
+    <div class="task">
+      <div class="task-meta">
+        <span class="task-num">ЗАВДАННЯ 08</span>
+      </div>
+      <h3>Tuple — фіксована структура</h3>
+      <p>Tuple — це масив де кожна позиція має свій тип. Оголосіть типи для кожної змінної.</p>
+      <pre><code><span class="cm">// Координати: [широта, довгота]</span>
+<span class="kw">const</span> kyivCoords: <span class="cm">/* ваш тип */</span> = [<span class="nm">50.4501</span>, <span class="nm">30.5234</span>];
+
+<span class="cm">// Запис у БД: [id, назва, ціна, активний]</span>
+<span class="kw">const</span> dbRecord: <span class="cm">/* ваш тип */</span> = [<span class="nm">42</span>, <span class="st">"Товар"</span>, <span class="nm">999</span>, <span class="kw">true</span>];
+
+<span class="cm">// HTTP-відповідь: [код статусу, повідомлення]</span>
+<span class="kw">const</span> response: <span class="cm">/* ваш тип */</span> = [<span class="nm">200</span>, <span class="st">"OK"</span>];
+<span class="kw">const</span> error: <span class="cm">/* ваш тип */</span>    = [<span class="nm">404</span>, <span class="st">"Not Found"</span>];
+
+<span class="cm">// Масив координат (кілька точок)</span>
+<span class="kw">const</span> route: <span class="cm">/* ваш тип */</span> = [
+  [<span class="nm">50.45</span>, <span class="nm">30.52</span>],
+  [<span class="nm">49.84</span>, <span class="nm">24.02</span>],
+  [<span class="nm">46.47</span>, <span class="nm">30.73</span>]
+];</code></pre>
+    </div>
+
+  </div>
+
+  <!-- ==================== БЛОК 3 — ФУНКЦІЇ ==================== -->
+  <div class="block-title wrap" style="margin-top:40px">
+    <div class="block-icon icon-fn">fn</div>
+    <h2>Блок 3 — Функції</h2>
+  </div>
+
+  <div class="tasks">
+
+    <div class="task">
+      <div class="task-meta">
+        <span class="task-num">ЗАВДАННЯ 09</span>
+      </div>
+      <h3>Прості функції — додайте типи</h3>
+      <p>До кожної функції додайте типи параметрів і повернутого значення.</p>
+      <pre><code><span class="cm">// 1. Вітання</span>
+<span class="kw">function</span> greet(name, age) {
+  <span class="kw">return</span> <span class="st">`Привіт, ${name}! Тобі ${age} років.`</span>;
+}
+
+<span class="cm">// 2. Сума</span>
+<span class="kw">const</span> add = (a, b) =&gt; a + b;
+
+<span class="cm">// 3. Перевірка повноліття</span>
+<span class="kw">function</span> isAdult(age) {
+  <span class="kw">return</span> age &gt;= <span class="nm">18</span>;
+}
+
+<span class="cm">// 4. Форматування ціни</span>
+<span class="kw">function</span> formatPrice(price, currency) {
+  <span class="kw">return</span> <span class="st">`${price} ${currency}`</span>;
+}
+
+<span class="cm">// 5. Функція без повернення (void)</span>
+<span class="kw">function</span> logError(message) {
+  console.error(<span class="st">"[ERROR]"</span>, message);
+}</code></pre>
+    </div>
+
+    <div class="task">
+      <div class="task-meta">
+        <span class="task-num">ЗАВДАННЯ 10</span>
+      </div>
+      <h3>Необов'язкові та дефолтні параметри</h3>
+      <p>Напишіть функції з правильними типами.</p>
+      <pre><code><span class="cm">// 1. Повне ім'я — middleName необов'язковий</span>
+<span class="kw">function</span> getFullName(firstName: <span class="cm">/* тип */</span>, lastName: <span class="cm">/* тип */</span>, middleName<span class="cm">/* ? */</span>): <span class="cm">/* тип */</span> {
+  <span class="kw">if</span> (middleName) {
+    <span class="kw">return</span> <span class="st">`${lastName} ${firstName} ${middleName}`</span>;
+  }
+  <span class="kw">return</span> <span class="st">`${lastName} ${firstName}`</span>;
+}
+
+<span class="cm">// 2. Повторення рядка — times має дефолтне значення 1</span>
+<span class="kw">function</span> repeatStr(text: <span class="cm">/* тип */</span>, times<span class="cm">/* = 1 */</span>): <span class="cm">/* тип */</span> {
+  <span class="kw">return</span> text.repeat(times);
+}
+
+repeatStr(<span class="st">"Ha"</span>, <span class="nm">3</span>); <span class="cm">// "HaHaHa"</span>
+repeatStr(<span class="st">"Hi"</span>);   <span class="cm">// "Hi"</span></code></pre>
+    </div>
+
+    <div class="task">
+      <div class="task-meta">
+        <span class="task-num">ЗАВДАННЯ 11</span>
+      </div>
+      <h3>Функції що приймають об'єкти</h3>
+      <p>Опишіть інтерфейси та повні сигнатури функцій.</p>
+      <pre><code><span class="cm">// Інтерфейс для користувача</span>
+<span class="kw">interface</span> <span class="ty">User</span> {
+  id: <span class="ty">number</span>;
+  name: <span class="ty">string</span>;
+  email: <span class="ty">string</span>;
+  age: <span class="ty">number</span>;
+}
+
+<span class="cm">// 1. Функція повертає рядок з інфо про юзера</span>
+<span class="kw">function</span> getUserInfo(user<span class="cm">/* : тип */</span>)<span class="cm">/* : тип */</span> {
+  <span class="kw">return</span> <span class="st">`${user.name} (${user.email})`</span>;
+}
+
+<span class="cm">// 2. Функція перевіряє чи повнолітній</span>
+<span class="kw">function</span> canRegister(user<span class="cm">/* : тип */</span>)<span class="cm">/* : тип */</span> {
+  <span class="kw">return</span> user.age &gt;= <span class="nm">18</span>;
+}
+
+<span class="cm">// 3. Функція приймає масив юзерів і повертає масив імен</span>
+<span class="kw">function</span> getNames(users<span class="cm">/* : тип */</span>)<span class="cm">/* : тип */</span> {
+  <span class="kw">return</span> users.map(u =&gt; u.name);
+}
+
+<span class="cm">// 4. Функція шукає юзера за ID, повертає юзера АБО undefined</span>
+<span class="kw">function</span> findUser(users<span class="cm">/* : тип */</span>, id<span class="cm">/* : тип */</span>)<span class="cm">/* : тип */</span> {
+  <span class="kw">return</span> users.find(u =&gt; u.id === id);
+}</code></pre>
+    </div>
+
+    <div class="task">
+      <div class="task-meta">
+        <span class="task-num">ЗАВДАННЯ 12</span>
+      </div>
+      <h3>Функція як параметр (callback)</h3>
+      <p>Опишіть тип функції та передайте її як параметр.</p>
+      <pre><code><span class="cm">// Тип: функція яка приймає число і повертає рядок</span>
+<span class="kw">type</span> <span class="ty">Formatter</span> = <span class="cm">/* ваш тип */</span>;
+
+<span class="cm">// Реалізації</span>
+<span class="kw">const</span> toUAH: <span class="ty">Formatter</span> = (n) =&gt; <span class="st">`${n} грн`</span>;
+<span class="kw">const</span> toUSD: <span class="ty">Formatter</span> = (n) =&gt; <span class="st">`$${n}`</span>;
+<span class="kw">const</span> toEUR: <span class="ty">Formatter</span> = (n) =&gt; <span class="st">`€${n}`</span>;
+
+<span class="cm">// Функція приймає ціну і форматувальник</span>
+<span class="kw">function</span> displayPrice(price<span class="cm">/* : тип */</span>, format<span class="cm">/* : тип */</span>)<span class="cm">/* : тип */</span> {
+  <span class="kw">return</span> format(price);
+}
+
+displayPrice(<span class="nm">1500</span>, toUAH); <span class="cm">// "1500 грн"</span>
+displayPrice(<span class="nm">50</span>,   toUSD);  <span class="cm">// "$50"</span>
+
+<span class="cm">// Ваше завдання: додати тип до функції обробки масиву</span>
+<span class="kw">function</span> transformPrices(prices<span class="cm">/* : тип */</span>, format<span class="cm">/* : тип */</span>)<span class="cm">/* : тип */</span> {
+  <span class="kw">return</span> prices.map(p =&gt; format(p));
+}
+
+transformPrices([<span class="nm">100</span>, <span class="nm">200</span>, <span class="nm">300</span>], toUAH);
+<span class="cm">// ["100 грн", "200 грн", "300 грн"]</span></code></pre>
+    </div>
+
+  </div>
+
+  <!-- ==================== БЛОК 4 — КОМПЛЕКСНІ ==================== -->
+  <div class="block-title wrap" style="margin-top:40px">
+    <div class="block-icon icon-mix">★</div>
+    <h2>Блок 4 — Комплексні завдання</h2>
+  </div>
+
+  <div class="tasks">
+
+    <div class="task">
+      <div class="task-meta">
+        <span class="task-num">ЗАВДАННЯ 13</span>
+      </div>
+      <h3>Корзина магазину — повністю самостійно</h3>
+      <p>Опишіть всі інтерфейси і функції повністю самостійно. Підказок нема — тільки умова.</p>
+      <ul>
+        <li>Є товари з id, назвою, ціною, кількістю на складі</li>
+        <li>Є корзина: масив позицій де кожна позиція — це товар + кількість</li>
+        <li>Функція <code>addToCart</code> — додає товар у корзину (перевіряє чи є в наявності)</li>
+        <li>Функція <code>getTotal</code> — рахує загальну суму корзини</li>
+        <li>Функція <code>removeFromCart</code> — видаляє позицію за id товару</li>
+      </ul>
+      <div class="tip"><strong>Підказка:</strong> почніть з інтерфейсів, потім напишіть функції. Думайте про типи
+        параметрів і що кожна функція повертає.</div>
+    </div>
+
+    <div class="task">
+      <div class="task-meta">
+        <span class="task-num">ЗАВДАННЯ 14</span>
+      </div>
+      <h3>Типізуй цей JS-код</h3>
+      <p>Перепишіть код нижче у TypeScript — додайте всі необхідні інтерфейси, типи та анотації. Без <code>any</code>.
+      </p>
+      <pre><code><span class="cm">// Оригінальний JS — потрібно повністю типізувати:</span>
+
+<span class="kw">function</span> createOrder(userId, items) {
+  <span class="kw">return</span> {
+    id: Date.now(),
+    userId,
+    items,
+    status: <span class="st">"pending"</span>,
+    createdAt: <span class="kw">new</span> Date(),
+    total: items.reduce((sum, item) =&gt; sum + item.price * item.qty, <span class="nm">0</span>)
+  };
+}
+
+<span class="kw">function</span> updateOrderStatus(order, newStatus) {
+  <span class="kw">return</span> { ...order, status: newStatus };
+}
+
+<span class="kw">function</span> filterByStatus(orders, status) {
+  <span class="kw">return</span> orders.filter(o =&gt; o.status === status);
+}</code></pre>
+      <div class="tip"><strong>Підказка:</strong> спочатку зрозумійте що входить і що виходить з кожної функції. Потім
+        опишіть <code>interface OrderItem</code> та <code>interface Order</code>.</div>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+  <footer>
+    TypeScript ДЗ · Перевірка знань · 2024<br>
+    <span style="opacity:0.5">Немає правильної відповіді — є правильний підхід</span>
+  </footer>
+
+
+
+</body></html>
