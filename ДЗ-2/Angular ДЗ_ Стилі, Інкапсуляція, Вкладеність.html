@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<!-- saved from url=(0080)file:///C:/Users/Bohdan/Downloads/Telegram%20Desktop/angular_%D0%B4%D0%B7_2.html -->
+<html lang="uk"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Angular ДЗ: Стилі, Інкапсуляція, Вкладеність</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      line-height: 1.7;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    header .badge {
+      display: inline-block;
+      background: #dd0031;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    header p {
+      color: #94a3b8;
+      margin-top: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .task {
+      background: #1e2130;
+      border: 1px solid #2d3148;
+      border-radius: 14px;
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+    }
+
+    .task-head {
+      padding: 1.1rem 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      user-select: none;
+    }
+
+    .task-head:hover {
+      background: #252840;
+    }
+
+    .num-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .n1 {
+      background: #185FA5;
+      color: #B5D4F4;
+    }
+
+    .n2 {
+      background: #3B6D11;
+      color: #C0DD97;
+    }
+
+    .n3 {
+      background: #854F0B;
+      color: #FAC775;
+    }
+
+    .task-info {
+      flex: 1;
+    }
+
+    .task-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .task-sub {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    .chevron {
+      margin-left: auto;
+      font-size: 1.2rem;
+      color: #64748b;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+      padding-top: 6px;
+    }
+
+    .open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .task-body {
+      display: none;
+      border-top: 1px solid #2d3148;
+      padding: 1.4rem;
+    }
+
+    .task-body.show {
+      display: block;
+    }
+
+    p {
+      margin: 0.5rem 0;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    ul.goals {
+      margin: 0.75rem 0 1rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    ul.goals li {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      padding: 0.3rem 0 0.3rem 1.3rem;
+      position: relative;
+      border-bottom: 1px solid #1a1d2e;
+    }
+
+    ul.goals li:last-child {
+      border-bottom: none;
+    }
+
+    ul.goals li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: #64748b;
+    }
+
+    ul.goals li code {
+      background: #0d1117;
+      border: 1px solid #2d3148;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 0.8rem;
+      color: #ff6b81;
+      font-family: 'Fira Code', monospace;
+    }
+
+    ul.goals li strong {
+      color: #e2e8f0;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 1.1rem 0 0.4rem;
+    }
+
+    pre {
+      background: #0d1117;
+      border: 1px solid #2d3148;
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.65;
+      font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+      color: #e2e8f0;
+      margin: 0.4rem 0 0.75rem;
+    }
+
+    .kw {
+      color: #c792ea;
+    }
+
+    .dec {
+      color: #ff6b81;
+      font-weight: 600;
+    }
+
+    .str {
+      color: #c3e88d;
+    }
+
+    .cm {
+      color: #546e7a;
+      font-style: italic;
+    }
+
+    .cl {
+      color: #82aaff;
+    }
+
+    .pr {
+      color: #f78c6c;
+    }
+
+    .tg {
+      color: #89ddff;
+    }
+
+    .at {
+      color: #ffcb6b;
+    }
+
+    .bo {
+      color: #ff9cac;
+    }
+
+    .note {
+      background: #1a2318;
+      border: 1px solid #2d4a28;
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.83rem;
+      color: #86efac;
+      margin: 0.75rem 0;
+    }
+
+    .note strong {
+      color: #bbf7d0;
+    }
+
+    .warn {
+      background: #2a1f00;
+      border: 1px solid #5c3d00;
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.83rem;
+      color: #fcd34d;
+      margin: 0.75rem 0;
+    }
+
+    .hint-btn {
+      background: none;
+      border: 1px solid #2d3148;
+      border-radius: 8px;
+      color: #64748b;
+      font-size: 0.82rem;
+      padding: 5px 14px;
+      cursor: pointer;
+      margin-top: 0.75rem;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .hint-btn:hover {
+      background: #252840;
+      color: #94a3b8;
+    }
+
+    .hint {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.85rem 1rem;
+      background: #161b2e;
+      border-left: 3px solid #dd0031;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.84rem;
+      color: #a5b4fc;
+      line-height: 1.6;
+    }
+
+    .hint.show {
+      display: block;
+    }
+
+    .hint code {
+      background: #0d1117;
+      border: 1px solid #2d3148;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 0.8rem;
+      color: #c3e88d;
+      font-family: 'Fira Code', monospace;
+    }
+
+    .tree {
+      background: #0d1117;
+      border: 1px solid #2d3148;
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.84rem;
+      line-height: 1.8;
+      margin: 0.4rem 0 0.75rem;
+      color: #e2e8f0;
+    }
+
+    .tree .tc {
+      color: #82aaff;
+    }
+
+    .tree .ti {
+      color: #f78c6c;
+    }
+
+    .tree .ts {
+      color: #c3e88d;
+    }
+
+    .tree .tg2 {
+      color: #64748b;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <header>
+      <div class="badge">Angular · ДЗ</div>
+      <h1>Домашнє завдання</h1>
+      <p>Стилі · Інкапсуляція · Вкладені компоненти · Binding</p>
+    </header>
+
+    <div class="task">
+      <div class="task-head" onclick="toggle(this)">
+        <div class="num-badge n1">1</div>
+        <div class="task-info">
+          <div class="task-title">Картка новини — тема через :host і [class]</div>
+          <div class="task-sub">ViewEncapsulation · :host · [class.xxx] · @Input · styles</div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="task-body">
+
+        <p>Зроби компонент <code>NewsCardComponent</code> — картка однієї новини. Батько передає дані і
+          <strong>тип</strong> картки, компонент сам змінює свій вигляд через стилі.
+        </p>
+
+        <div class="section-label">Структура компонентів</div>
+        <div class="tree">
+          <span class="tc">AppComponent</span> <span class="tg2">← батько, рендерить список</span>
+          <span class="tg2">└──</span> <span class="tc">NewsCardComponent</span> <span class="tg2">← дочірній, 3 штуки
+            поруч</span>
+        </div>
+
+        <div class="section-label">Що треба зробити</div>
+        <ul class="goals">
+          <li>Поля через <code>@Input()</code>: <code>title: string</code>, <code>text: string</code>,
+            <code>type: 'news' | 'alert' | 'promo'</code>
+          </li>
+          <li>В шаблоні: вивести <code>title</code> і <code>text</code> через інтерполяцію</li>
+          <li>В <code>styles</code>: базовий <code>:host</code> — картка з рамкою і відступами; окремі
+            <code>:host(.alert)</code>, <code>:host(.news)</code>, <code>:host(.promo)</code> — різні кольори лівої
+            рамки
+          </li>
+          <li>Клас типу має потрапляти на сам елемент <code>&lt;app-news-card&gt;</code>, щоб <code>:host(.тип)</code>
+            спрацював</li>
+          <li>В <code>AppComponent</code>: масив з 3 новин з різними <code>type</code>, вивести через <code>@for</code>
+          </li>
+        </ul>
+
+        <div class="section-label">Дані для AppComponent</div>
+        <pre><code><span class="pr">news</span> = [
+  {
+    <span class="pr">title</span>: <span class="str">'Оновлення Angular 20'</span>,
+    <span class="pr">text</span>:  <span class="str">'Вийшла нова версія з підтримкою Signals.'</span>,
+    <span class="pr">type</span>:  <span class="str">'news'</span> <span class="kw">as const</span>
+  },
+  {
+    <span class="pr">title</span>: <span class="str">'Увага! Технічні роботи'</span>,
+    <span class="pr">text</span>:  <span class="str">'Сервіс буде недоступний з 02:00 до 04:00.'</span>,
+    <span class="pr">type</span>:  <span class="str">'alert'</span> <span class="kw">as const</span>
+  },
+  {
+    <span class="pr">title</span>: <span class="str">'Знижка 30% на курси'</span>,
+    <span class="pr">text</span>:  <span class="str">'Тільки до кінця тижня — промокод ANGULAR20.'</span>,
+    <span class="pr">type</span>:  <span class="str">'promo'</span> <span class="kw">as const</span>
+  },
+];</code></pre>
+
+
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="task-head" onclick="toggle(this)">
+        <div class="num-badge n2">2</div>
+        <div class="task-info">
+          <div class="task-title">Профіль користувача — три рівні вкладеності</div>
+          <div class="task-sub">@Input · @Output · ng-content · інкапсуляція · ngOnInit · two-way binding</div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="task-body">
+
+        <p>Зроби три вкладені компоненти. Кожен стилізується окремо і не впливає на інших. Користувач може редагувати
+          ім'я — зміна "піднімається" вгору через <code>@Output</code>.</p>
+
+        <div class="section-label">Дерево компонентів</div>
+        <div class="tree">
+          <span class="tc">AppComponent</span> <span class="tg2">← зберігає user об'єкт</span>
+          <span class="tg2">└──</span> <span class="tc">ProfileCardComponent</span> <span class="tg2">← отримує user
+            через @Input</span>
+          <span class="tg2">└──</span> <span class="tc">AvatarComponent</span> <span class="tg2">← отримує name, показує
+            ініціали</span>
+          <span class="tg2">└──</span> <span class="tc">EditNameComponent</span> <span class="tg2">← інпут + кнопка,
+            емітує нове ім'я</span>
+        </div>
+
+        <div class="section-label">Дані для AppComponent</div>
+        <pre><code><span class="pr">user</span> = { <span class="pr">name</span>: <span class="str">'Олена Коваль'</span>, <span class="pr">role</span>: <span class="str">'Розробниця'</span>, <span class="pr">online</span>: <span class="bo">true</span> };
+
+<span class="pr">onNameChanged</span>(newName: <span class="cl">string</span>) {
+  <span class="kw">this</span>.<span class="pr">user</span> = { ...<span class="kw">this</span>.<span class="pr">user</span>, <span class="pr">name</span>: newName };
+}</code></pre>
+
+        <div class="section-label">Що треба зробити</div>
+        <ul class="goals">
+          <li><strong>AvatarComponent:</strong> <code>@Input() name: string</code> → показує ініціали у круглому div;
+            власні стилі — коло з кольором</li>
+          <li><strong>EditNameComponent:</strong> <code>@Input() currentName</code> → в <code>ngOnInit</code> копіює в
+            локальну змінну <code>draft</code>; <code>[(ngModel)]</code> на інпуті; кнопка "Зберегти" емітує
+            <code>@Output() nameChange</code>
+          </li>
+          <li><strong>ProfileCardComponent:</strong> отримує <code>@Input() user</code>, роздає дані дочірнім; слухає
+            <code>(nameChange)</code> і пробрасує вгору; показує <code>user.role</code> і онлайн-індикатор через
+            <code>[class.online]</code>
+          </li>
+          <li>Кожен компонент — свої <code>styles</code>; однакові назви класів у різних компонентах не повинні
+            конфліктувати</li>
+        </ul>
+
+
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="task-head" onclick="toggle(this)">
+        <div class="num-badge n3">3</div>
+        <div class="task-info">
+          <div class="task-title">Панель теми — ViewEncapsulation.None і CSS-змінні</div>
+          <div class="task-sub">ViewEncapsulation.None · CSS custom properties · [style] binding · @Input · inject</div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="task-body">
+
+        <p>Зроби систему тем. Один компонент з <code>ViewEncapsulation.None</code> встановлює CSS-змінні глобально.
+          Дочірні компоненти використовують ці змінні у своїх стилях — і автоматично змінюють вигляд без жодного
+          <code>@Input</code>.
+        </p>
+
+        <div class="section-label">Дерево компонентів</div>
+        <div class="tree">
+          <span class="tc">AppComponent</span> <span class="tg2">← містить ThemePanelComponent і контент</span>
+          <span class="tg2">├──</span> <span class="tc">ThemePanelComponent</span> <span class="tg2">← None
+            encapsulation, встановлює :root змінні</span>
+          <span class="tg2">└──</span> <span class="tc">ContentCardComponent</span> <span class="tg2">← Emulated,
+            використовує var(--color-accent)</span>
+        </div>
+
+        <div class="section-label">Що треба зробити</div>
+        <ul class="goals">
+          <li><strong>ThemePanelComponent</strong> з <code>encapsulation: ViewEncapsulation.None</code>: три кнопки —
+            "Синя", "Зелена", "Червона"</li>
+          <li>Клік викликає метод <code>setTheme(name)</code> який записує <code>--color-accent</code> і
+            <code>--color-accent-bg</code> в <code>document.documentElement</code>
+          </li>
+          <li>Активна кнопка підсвічується через <code>[class.active]</code></li>
+          <li><strong>ContentCardComponent</strong> (Emulated): <code>@Input() title</code> і
+            <code>@Input() text</code>; в стилях використовує тільки <code>var(--color-accent)</code> і
+            <code>var(--color-accent-bg)</code> — без жодного <code>@Input</code> для кольору
+          </li>
+          <li>В <code>AppComponent</code>: розмісти обидва компоненти поруч, переконайся що зміна теми впливає на картки
+          </li>
+        </ul>
+
+        <div class="section-label">Значення для тем</div>
+        <pre><code>blue:  <span class="str">'--color-accent'</span>: <span class="str">'#3b82f6'</span>,  <span class="str">'--color-accent-bg'</span>: <span class="str">'#eff6ff'</span>
+green: <span class="str">'--color-accent'</span>: <span class="str">'#22c55e'</span>,  <span class="str">'--color-accent-bg'</span>: <span class="str">'#f0fdf4'</span>
+red:   <span class="str">'--color-accent'</span>: <span class="str">'#ef4444'</span>,  <span class="str">'--color-accent-bg'</span>: <span class="str">'#fef2f2'</span></code></pre>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function toggle(head) {
+      const body = head.nextElementSibling;
+      const isOpen = body.classList.contains('show');
+      body.classList.toggle('show', !isOpen);
+      head.classList.toggle('open', !isOpen);
+    }
+
+  </script>
+
+
+</body></html>
