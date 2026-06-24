@@ -1,0 +1,8 @@
+<div class="profile">
+  <div class="profile__avatar">
+    <app-avatar-component [name]="user.name"/>
+    <span class="profile__status profile__{{ user.online }}"></span>
+  </div>
+
+  <p class="profile__role">Роль: {{ user.role }}</p>
+</div>

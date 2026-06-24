@@ -1,0 +1,13 @@
+<div class="theme-buttons">
+  <button
+    (click)="setTheme('blue')"
+    [class.active]="currentTheme === 'blue'">Синяя</button>
+
+  <button
+    (click)="setTheme('green')"
+    [class.active]="currentTheme === 'green'">Зеленая</button>
+
+  <button
+    (click)="setTheme('red')"
+    [class.active]="currentTheme === 'red'">Красная</button>
+</div>

@@ -1,0 +1,9 @@
+<div class="avatar">
+  <div class="avatar__content">
+    {{ getInitials(name) }}
+  </div>
+
+  <app-edit-name-component
+    (nameChange)="onChangeName($event)"
+    [currentName]="name"/>
+</div>
