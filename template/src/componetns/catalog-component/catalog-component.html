@@ -1,0 +1,13 @@
+@for (category of categories; track category.id ) {
+  <p>Початкова кількість категорій: {{ category.path.length }}</p>
+  <p>Результат: {{category.path | breadcrumb }}</p>
+  <hr>
+}
+
+
+<h2>Зірочка — два варіанти виклику:</h2>
+{{ categories[5].path | breadcrumb }}
+<hr>
+{{ categories[5].path | breadcrumb:2 }}
+<hr>
+{{ categories[5].path | breadcrumb:5 }}

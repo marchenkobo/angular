@@ -1,13 +1,9 @@
 import { Component, signal } from '@angular/core';
-import {NewsCardComponent} from '../componetns/news-card-component/news-card-component';
-import {NgClass} from '@angular/common';
-import {ProfileCardComponent} from '../componetns/profile-card-component/profile-card-component';
-import {ThemePanelComponent} from '../componetns/theme-panel-component/theme-panel-component';
-import {ContentCardComponent} from '../componetns/content-card-component/content-card-component';
+import {CatalogComponent} from '../componetns/catalog-component/catalog-component';
 
 @Component({
   selector: 'app-root',
-  imports: [NewsCardComponent, NgClass, ProfileCardComponent, ThemePanelComponent, ContentCardComponent],
+  imports: [CatalogComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

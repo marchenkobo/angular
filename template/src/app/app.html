@@ -1,21 +1,3 @@
-<h2> Завдання 1</h2>
+<h1>Breadcrumb Pipe</h1>
 
-@for (item of news; track item) {
-  <app-news-card-component
-    class="news-card"
-    [ngClass]="`news-card--` + item.type"
-    [title]="item.title"
-    [text]="item.text"
-  />
-}
-
-<h2> Завдання 2</h2>
-<app-profile-card-component [user]="user" />
-
-
-<h2> Завдання 3</h2>
-<app-theme-panel-component />
-<app-content-card-component
-  [title]="'TITLE'"
-  [text]="'TEXT'"
-/>
+<app-catalog-component />
